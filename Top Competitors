@@ -1,0 +1,20 @@
+WITH stored_count AS (
+    SELECT 
+        s.hacker_id, 
+        COUNT(DISTINCT s.challenge_id) AS cnt
+    FROM Submissions s
+    JOIN Challenges c 
+        ON s.challenge_id = c.challenge_id
+    JOIN Difficulty d 
+        ON c.difficulty_level = d.difficulty_level
+    WHERE s.score = d.score
+    GROUP BY s.hacker_id
+)
+SELECT 
+    h.hacker_id, 
+    h.name
+FROM Hackers h
+JOIN stored_count sc 
+    ON h.hacker_id = sc.hacker_id
+WHERE sc.cnt > 1
+ORDER BY sc.cnt DESC, h.hacker_id ASC;
