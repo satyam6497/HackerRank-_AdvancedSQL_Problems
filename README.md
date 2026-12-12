@@ -1,0 +1,1 @@
+This repository contains my solutions to advanced SQL challenges from HackerRank. It focuses on mastering complex joins, aggregations, and query optimization to tackle intricate database problems efficiently.
